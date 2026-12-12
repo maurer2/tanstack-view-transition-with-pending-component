@@ -7,7 +7,11 @@ const css = String.raw;
 export function App() {
   return (
     <>
-      <style>
+      {/* gets moved into <head> in React 19 */}
+      <style
+        href="view-transitions"
+        precedence="default"
+      >
         {css`
           @media (prefers-reduced-motion: no-preference) {
             ::view-transition-group(slide),
@@ -49,7 +53,11 @@ export function App() {
               transform: translate3d(0, 0, 0);
             }
           }
-
+        `}
+      </style>
+      {/* locally scoped to #root */}
+      <style>
+        {css`
           @scope {
             :scope {
               display: grid;
