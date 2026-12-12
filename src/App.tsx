@@ -67,14 +67,43 @@ export function App() {
               view-transition-name: slide;
               overflow: clip;
             }
+
+            dl {
+              display: grid;
+              grid-template-columns: [term-start] max-content [term-end content-start] 1fr [content-end];
+              gap: 0.25rem 1rem;
+            }
+
+            dt {
+              grid-column: term;
+              font-weight: bold;
+            }
+
+            dd {
+              margin: 0;
+              grid-column: content;
+            }
           }
         `}
       </style>
       <header>
-        <h1>TanStack Router view transition and pending component</h1>
-        <p>Text</p>
+        <h1>TanStack Router: view transition and pending component</h1>
+        <dl>
+          <dt>1.170.18</dt>
+          <dd>
+            The pending component has the regular view transition applied. Once the loader resolves
+            and the pending component is removed, the actual component is shown.
+          </dd>
+
+          <dt>1.170.19+</dt>
+          <dd>
+            The pending component appears right away with no view transition at all. The view
+            transition is applied when the pending component is removed after the loader has
+            finished.
+          </dd>
+        </dl>
+        <NavBar />
       </header>
-      <NavBar />
       <main>
         <Outlet />
       </main>
