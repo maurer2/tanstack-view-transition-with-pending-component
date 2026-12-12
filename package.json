@@ -1,0 +1,42 @@
+{
+  "name": "tanstack-view-transition-with-pending-component-issue",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "author": "Martin",
+  "type": "module",
+  "imports": {
+    "#*": [
+      "./src/*",
+      "./src/*.ts",
+      "./src/*.tsx"
+    ]
+  },
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite",
+    "format": "oxfmt",
+    "lint:script": "oxlint",
+    "preview": "vite preview",
+    "typecheck": "tsc -b --noEmit"
+  },
+  "dependencies": {
+    "@tanstack/react-router": "1.170.19",
+    "modern-normalize": "^3.0.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@typescript/native": "npm:typescript@^7.0.2",
+    "@vitejs/plugin-react": "^6.3.1",
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0",
+    "oxlint-tsgolint": "^7.0.2009",
+    "typescript": "npm:@typescript/typescript6@~6.0.2",
+    "vite": "^8.4.1"
+  },
+  "packageManager": "pnpm@12.27.0"
+}

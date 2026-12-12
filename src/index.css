@@ -1,0 +1,22 @@
+/* layer order is declared in index.html */
+@import 'modern-normalize/modern-normalize.css' layer(reset);
+
+@layer tokens {
+  :root {
+    color-scheme: light dark;
+
+    --font-sans: system-ui, sans-serif;
+    --font-mono: ui-monospace, monospace;
+  }
+}
+
+@layer base {
+  :root {
+    font-family: var(--font-sans);
+    line-height: 1.5;
+  }
+
+  body {
+    min-block-size: 100dvb;
+  }
+}
