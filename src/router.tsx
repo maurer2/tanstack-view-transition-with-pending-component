@@ -1,7 +1,7 @@
 import { createRootRoute, createRoute, createRouter, redirect } from '@tanstack/react-router';
 
 import { Slide } from '#components/Slide/Slide';
-import { SlideFallback } from '#components/SlideFallback/SlideFallback';
+import { SlidePending } from '#components/SlidePending/SlidePending';
 
 import { App } from './App';
 
@@ -48,7 +48,7 @@ const routeWithPendingComponent = createRoute({
   gcTime: 0,
   staleTime: 0,
   pendingMs: 0, // show the pendingComponent right away
-  pendingComponent: SlideFallback,
+  pendingComponent: SlidePending,
   component: () => (
     <Slide>
       <h2> Route With pending component</h2>

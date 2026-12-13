@@ -20,7 +20,7 @@ export function Slide({ children, isPending }: SlideProps) {
           @scope {
             :scope {
               padding: 2rem;
-              min-block-size: 12rem;
+              min-block-size: 10rem;
               color: light-dark(oklch(0.3 0.06 250), oklch(0.95 0.03 250));
               background-color: light-dark(oklch(0.9 0.08 250), oklch(0.35 0.08 250));
               align-content: center;
