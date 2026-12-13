@@ -66,6 +66,8 @@ const routeTree = rootRoute.addChildren([
 export const router = createRouter({
   routeTree,
   defaultPreload: false,
+  // set by vite
+  basepath: import.meta.env.BASE_URL,
 });
 
 declare module '@tanstack/react-router' {

@@ -1,0 +1,64 @@
+# https://vite.dev/guide/static-deploy.html#github-pages
+name: Deploy React app to GH pages
+
+on:
+  # Runs on pushes targeting the default branch
+  push:
+    branches: ['main']
+
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+# Sets the GITHUB_TOKEN permissions to allow deployment to GitHub Pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Allow one concurrent deployment
+concurrency:
+  group: 'pages'
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    env:
+      BASE: /${{ github.event.repository.name }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - uses: pnpm/setup@v3
+        with:
+          cache: true
+
+      - name: Build 1.170.18
+        run: |
+          pnpm add --save-exact @tanstack/react-router@1.170.18
+          pnpm run build --base=$BASE/1.170.18/
+          mkdir -p site/1.170.18
+          cp -R dist/. site/1.170.18/
+
+      - name: Build 1.170.19+
+        run: |
+          pnpm add --save-exact @tanstack/react-router@1.170.19
+          pnpm run build --base=$BASE/1.170.19/
+          mkdir -p site/1.170.19
+          cp -R dist/. site/1.170.19/
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v6
+
+      - name: Upload artifacts
+        uses: actions/upload-pages-artifact@v4
+        with:
+          # Upload site folder with subfolders
+          path: './site'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
