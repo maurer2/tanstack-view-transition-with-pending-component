@@ -21,6 +21,10 @@ export function SlidePending() {
               output {
                 /* tailwind approach */
                 animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+                inline-size: 100%;
+                inline-size: stretch; /* not supported in FF */
+                inline-size: random(50%, 100%);
+                margin-inline: auto;
               }
             }
 
