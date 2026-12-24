@@ -18,7 +18,7 @@
     "format": "oxfmt",
     "lint:script": "oxlint",
     "preview": "vite preview",
-    "typecheck": "tsc -b --noEmit"
+    "typecheck": "tsrs -b --noEmit"
   },
   "dependencies": {
     "@tanstack/react-router": "1.170.19",
